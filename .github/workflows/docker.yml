@@ -35,10 +35,19 @@ jobs:
           docker run -d --name x2ci -p 40034:3000 \
             -e NODE_ENV=production -e PORT=3000 -e DATA_DIR=/data/xiuno2 \
             -v /tmp/x2data:/data/xiuno2 xiuno2-app:ci
-          for i in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:40034/healthz >/dev/null; then echo "healthy after ${i}s"; break; fi
+          sleep 5
+          echo '--- docker ps ---'; docker ps -a --filter name=x2ci
+          echo '--- docker logs (startup) ---'; docker logs x2ci 2>&1 | tail -30 || true
+          ok=0
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:40034/healthz >/dev/null 2>&1; then echo "healthy after ${i}s"; ok=1; break; fi
             sleep 1
           done
+          if [ "$ok" != "1" ]; then
+            echo '--- healthz never became ready; full logs ---'
+            docker logs x2ci 2>&1 | tail -60 || true
+            exit 1
+          fi
           curl -fsS http://127.0.0.1:40034/healthz
           # 空库首次启动必须能打开初始化页，且 /admin/login 重定向到它
           code=$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:40034/admin/setup)
