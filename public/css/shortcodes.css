@@ -1,0 +1,169 @@
+/*
+ * 旧站 till_shortcode_pack 短代码样式（复刻原插件 CSS，保持视觉一致）。
+ * 源文件：旧站 plugin/till_shortcode_pack/view/css/swagbox.css（81 行，原样搬运）。
+ * 新增：alert / card / tabs / copy 按钮 / embed-card 的补全样式。
+ */
+
+/* ------------------ 宇宙超级无敌美化框（swagbox） ------------------ */
+
+.fancy-bg-container {
+  border-radius: 0.5em;
+  color: #555555;
+  margin: 0.6em 0;
+  padding: 1em;
+}
+
+/* 迷幻紫 */
+.fancy-bg-purple {
+  box-shadow: 0.4em 0 0.75em -0.3em #bec4fc, -0.4em 0 0.75em -0.3em #bdc4fc;
+  background-color: #8EC5FC;
+  background-image: linear-gradient(62deg, #8EC5FC 0%, #E0C3FC 100%);
+}
+
+/* 西瓜红 */
+.fancy-bg-red {
+  box-shadow: 0.4em 0 0.75em -0.3em #ffb0ac, -0.4em 0 0.75em -0.3em #ffa1ae;
+  background-color: rgba(255, 154, 139, 0.4);
+  background-image: linear-gradient(220deg, #FF9A8B 0%, rgba(255, 106, 136, 0.22) 55%, #FF99AC 100%);
+}
+
+/* 天空之境 */
+.fancy-bg-dreamy {
+  box-shadow: 0.4em 0 0.75em -0.3em #fddfea, -0.4em 0 0.75em -0.3em #d7f0f3;
+  background-color: #FFDEE9;
+  background-image: linear-gradient(0deg, rgba(255, 222, 233, 0.75) 0%, rgba(181, 255, 252, 0.5) 100%);
+}
+
+/* 小宇宙 */
+.fancy-bg-cosmos {
+  color: #eeeeee;
+  box-shadow: 0.4em 0 0.75em -0.3em #0c558d, -0.4em 0 0.75em -0.3em #0a3a5d00;
+  background-color: #1c1c3a;
+  background-image: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+}
+
+/* 橄榄绿 */
+.fancy-bg-olive {
+  box-shadow: 0.4em 0 0.75em -0.3em #c8d8b0, -0.4em 0 0.75em -0.3em #b9cf9c;
+  background-color: #d4e4c1;
+  background-image: linear-gradient(120deg, #d4e4c1 0%, #c1d8a3 100%);
+}
+
+/* 小太阳 */
+.fancy-bg-sun {
+  box-shadow: 0.4em 0 0.75em -0.3em #ffe6a0, -0.4em 0 0.75em -0.3em #ffd580;
+  background-color: #fff3c4;
+  background-image: linear-gradient(120deg, #fdfbfb 0%, #ffecb3 100%);
+}
+
+/* 优雅紫 */
+.fancy-bg-lavender {
+  box-shadow: 0.4em 0 0.75em -0.3em #ddd0f5, -0.4em 0 0.75em -0.3em #cdbcf0;
+  background-color: #ede5ff;
+  background-image: linear-gradient(120deg, #f3e9ff 0%, #e3d4ff 100%);
+}
+
+/* 深邃黑 */
+.fancy-bg-deepdark {
+  color: #d6d6d6;
+  box-shadow: 0.4em 0 0.75em -0.3em rgba(0, 0, 0, 0.5), -0.4em 0 0.75em -0.3em rgba(0, 0, 0, 0.5);
+  background-color: #1f2226;
+  background-image: linear-gradient(135deg, #14171a 0%, #2b3038 100%);
+}
+
+/* ------------------ alert / card / tabs 补全 ------------------ */
+
+.message .alert {
+  margin: 0.6em 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5em;
+}
+
+.message .alert > :last-child {
+  margin-bottom: 0;
+}
+
+.message .alert .card,
+.message .card .card {
+  background: transparent;
+}
+
+/* 标签页（Bootstrap 4 nav-tabs 的本地样式） */
+.nav-align-top .nav-tabs {
+  border-bottom: 1px solid #dee2e6;
+}
+
+.nav-align-top .nav-tabs .nav-link {
+  display: block;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-top-left-radius: 0.45rem;
+  border-top-right-radius: 0.45rem;
+  color: #495057;
+}
+
+.nav-align-top .nav-tabs .nav-link.active {
+  background-color: #fff;
+  border-color: #dee2e6 #dee2e6 #fff;
+  color: #007bff;
+}
+
+.nav-align-top .tab-content.card {
+  border-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.nav-align-top .tab-pane {
+  display: none;
+}
+
+.nav-align-top .tab-pane.active {
+  display: block;
+}
+
+/* 下拉菜单（编辑器外不使用），工具栏内的下拉见 editor.css */
+.x-editor-menu {
+  display: none;
+}
+
+/* 一键复制（[copy] 与代码块） */
+.btn-copy {
+  padding: 0.1rem 0.5rem;
+  font-size: 0.85em;
+  vertical-align: baseline;
+}
+
+/* 嵌入帖子卡片（[thread] 简版） */
+.embed-card {
+  display: flex;
+  width: 100%;
+  max-width: 620px;
+  margin: 20px auto;
+  padding: 9px;
+  border: 1px dashed #17a2b8;
+  border-radius: 0.5em;
+  transition: box-shadow 0.25s ease-in-out;
+}
+
+.embed-card:hover {
+  box-shadow: 1px 1px 8px #eee;
+}
+
+.embed-card-info .card-name {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  color: #212529;
+}
+
+.embed-card-info .card-btn-deep {
+  display: inline-block;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 0.5em;
+  background-color: #007bff;
+  color: #fff;
+  font-size: 12px;
+  line-height: 28px;
+}

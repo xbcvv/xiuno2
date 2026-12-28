@@ -1,0 +1,18 @@
+# 构建上下文裁剪：镜像只需要源码与清单，数据/导出/历史产物不进上下文
+.git
+.gitignore
+node_modules
+dist
+data
+exports
+app
+app.old
+deploy-src
+test
+docs
+*.tgz
+*.tar
+*.tar.gz
+*.log
+.DS_Store
+._*

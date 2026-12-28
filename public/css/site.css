@@ -1,0 +1,549 @@
+/*
+ * xiuno2 站点补充样式
+ *
+ * 这三段都来自旧站实际加载的 CSS：
+ * 1) 首页图标墙（A8C5 图标列表插件写死在模板里的内联样式）
+ * 2) 人生倒计时（fox_countdown 插件 style02.css）
+ * 3) 版块页标签筛选行（旧站 forum.htm 的内联样式）
+ *
+ * 目的：让新站与旧站视觉一致，不再另起一套设计语言。
+ */
+
+/* 旧站主题样式表定义了这两个变量；本仓库只带 bootstrap 主体，这里给同值兜底 */
+:root {
+  --theme: #007bff;
+  --minor: #6c757d;
+}
+
+/* ------------------ 1) 首页图标墙 ------------------ */
+
+.icolist {
+  display: -webkit-flex;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.icolistson {
+  width: 33%;
+  flex: 1 1 auto;
+  max-width: 33%;
+}
+
+@media (min-width: 992px) {
+  .icolistson {
+    width: 20% !important;
+    max-width: 20% !important;
+  }
+}
+
+.icolistson .icolist-placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 10px;
+  background-color: #f1f3f5;
+  color: #868e96;
+  font-size: 2rem;
+}
+
+.icolistson img {
+  border-radius: 10px;
+  height: 4.5rem;
+  width: 4.5rem;
+}
+
+.icolistson a {
+  text-decoration: none;
+}
+
+.icolist-cat-container {
+  margin-bottom: 20px;
+}
+
+.icolist-cat-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-left: 4px solid #007bff;
+}
+
+/* 图标下文字：旧站用内联 style，这里提成类，值保持一致 */
+.icolistson h5 {
+  padding-top: 10px;
+  font-size: 14px;
+  color: #666;
+  font-weight: 100;
+}
+
+/* ------------------ 2) 人生倒计时 ------------------ */
+
+@keyframes progress {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 30px 0;
+  }
+}
+
+#fox_countdown .title {
+  font-size: 12px;
+  color: var(--minor);
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+}
+
+#fox_countdown .title span {
+  color: var(--theme);
+  font-weight: 500;
+  font-size: 14px;
+  margin: 0 5px;
+}
+
+#fox_countdown .progress {
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+}
+
+#fox_countdown .progress .progress-bar {
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--gray-200);
+  width: 0;
+  min-width: 0;
+  flex: 1;
+  margin-right: 5px;
+}
+
+#fox_countdown .progress .progress-bar .progress-inner {
+  width: 0;
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.35s;
+  -webkit-animation: progress 750ms linear infinite;
+  animation: progress 750ms linear infinite;
+}
+
+#fox_countdown .day .progress-inner {
+  background-image: linear-gradient(
+    135deg,
+    #50bfff 25%,
+    transparent 25%,
+    transparent 50%,
+    #50bfff 50%,
+    #50bfff 75%,
+    transparent 75%,
+    transparent 100%
+  );
+  background-size: 30px 30px;
+}
+
+#fox_countdown .week .progress-inner {
+  background-image: linear-gradient(
+    135deg,
+    #f7ba2a 25%,
+    transparent 25%,
+    transparent 50%,
+    #f7ba2a 50%,
+    #f7ba2a 75%,
+    transparent 75%,
+    transparent 100%
+  );
+  background-size: 30px 30px;
+}
+
+#fox_countdown .month .progress-inner {
+  background-image: linear-gradient(
+    135deg,
+    #ff4949 25%,
+    transparent 25%,
+    transparent 50%,
+    #ff4949 50%,
+    #ff4949 75%,
+    transparent 75%,
+    transparent 100%
+  );
+  background-size: 30px 30px;
+}
+
+#fox_countdown .year .progress-inner {
+  background-image: linear-gradient(
+    135deg,
+    #4f9e28 25%,
+    transparent 25%,
+    transparent 50%,
+    #4f9e28 50%,
+    #4f9e28 75%,
+    transparent 75%,
+    transparent 100%
+  );
+  background-size: 30px 30px;
+}
+
+#fox_countdown .age .progress-inner {
+  background-image: linear-gradient(
+    135deg,
+    #4f9e28 25%,
+    transparent 25%,
+    transparent 50%,
+    #4f9e28 50%,
+    #4f9e28 75%,
+    transparent 75%,
+    transparent 100%
+  );
+  background-size: 30px 30px;
+}
+
+#fox_countdown .progress .progress-percentage {
+  color: var(--info);
+}
+
+/* ------------------ 3) 版块页标签筛选 ------------------ */
+
+table.nav_tag_list {
+  margin-bottom: 0.2rem;
+  table-layout: fixed;
+  width: 100%;
+}
+
+table.nav_tag_list td {
+  padding: 0.3rem;
+}
+
+/* 标签多时不能把整页撑长、更不能把最下面的标签裁掉：
+   标签单元格给一个舒适的最大高度，超出就出现纵向滚动条（末尾留一点内边距，滚动到底能看全）。 */
+table.nav_tag_list td:last-child {
+  max-height: 7.6rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  line-height: 1.9;
+}
+
+table.nav_tag_list td a {
+  display: inline-block;
+  margin-right: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.nav_tag_list .active {
+  font-weight: 800;
+}
+
+/* ------------------ 4) 首页横幅 / 轮播 / 版块横幅 ------------------ */
+/* 没配图时服务端不输出任何节点（见 views/banner.tsx），这里只管「有图时」的尺寸。
+   宽度铺满主栏；高度留空走固定比例（比任意原图高度更稳，换图不会顶动版面），
+   后台填了 px 高度则以内联 style 覆盖。 */
+
+.banner-block {
+  overflow: hidden;
+  border-radius: 0.25rem;
+}
+
+.banner-image {
+  display: block;
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .banner-image {
+    height: 140px;
+  }
+}
+
+/* 首页轮播：轨道横向排 N 张，JS 改 translateX 切换；无 JS 时也能看到第一张 */
+.carousel-block {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.25rem;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+}
+
+.carousel-image {
+  display: block;
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .carousel-image {
+    height: 220px;
+  }
+}
+
+@media (min-width: 992px) {
+  .carousel-image {
+    height: 280px;
+  }
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 56px;
+  border: 0;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.carousel-block:hover .carousel-btn {
+  opacity: 1;
+}
+
+.carousel-prev {
+  left: 0;
+  border-radius: 0 0.25rem 0.25rem 0;
+}
+
+.carousel-next {
+  right: 0;
+  border-radius: 0.25rem 0 0 0.25rem;
+}
+
+.carousel-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+}
+
+.carousel-dot.active {
+  background: #fff;
+}
+
+/* ------------------ 5) 回到顶部 ------------------ */
+
+#back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 1030;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(52, 58, 64, 0.85);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s, background-color 0.2s;
+}
+
+#back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+#back-to-top:hover {
+  background: #007bff;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ==================== 6) 发帖页标签选择 ====================
+   字号与排版一律沿用旧站 bootstrap.css + bootstrap-bbs.css（html 14px 基准），
+   此处只保留交互样式，不再覆盖字号/行距。 */
+.tag-check {
+  cursor: pointer;
+}
+
+/* ==================== 7) 版块页侧栏标签卡（v1.0.16） ====================
+   标签从主栏顶部移到侧栏「版块信息」下。
+   v1.0.18：取消限高与内部滚动 —— 标签全量向下铺开，多少个都完整显示，
+   不再出现「看不全 / 要滚才看得见最后几个」的问题。 */
+.card-forum-tags .forum-tag-box {
+  max-height: none;
+  overflow: visible;
+  line-height: 2.1;
+}
+
+/* v1.0.17：标签字号对齐版块信息卡里「本版主题」「页码」的样式（父级 small），
+   不再被 .badge 的 75% 缩小；横向、纵向间距一并放大。 */
+.card-forum-tags .forum-tag-box a {
+  display: inline-block;
+  font-size: 1em;
+  font-weight: 400;
+  line-height: 1.6;
+  padding: 0.3rem 0.6rem;
+  margin-right: 0.6rem;
+  margin-bottom: 0.65rem;
+}
+
+.card-forum-tags .forum-tag-box a.active {
+  font-weight: 800;
+}
+
+/* 站点介绍图片（v1.0.17）：显示在站点描述上方，宽度自适应卡片 */
+.site-intro-image {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ==================== 7b) 版块信息卡（v1.0.19） ====================
+   照旧站 forum.htm 侧栏 card-forum-info：图标 6rem（旧站 .logo-5）+ 版块名 + 简介。
+   版块页与标签页共用，保证「进入某版块后右侧显示该版块信息」。 */
+.card-forum-info .forum-info-icon {
+  height: 6rem;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.card-forum-info .forum-info-name {
+  margin-bottom: 0.75rem;
+}
+
+.card-forum-info .forum-info-name a {
+  color: inherit;
+}
+
+
+/* ==================== 8) 回帖框精简工具栏（v1.0.16） ====================
+   data-editor="slim" 只生成一组按钮，宽度自然收窄，不再撑满一行挤出下拉菜单。 */
+.x-editor-toolbar-slim .btn {
+  min-width: 2rem;
+}
+
+
+/* ==================== 9) 主题运营标记（v1.0.20） ====================
+   精华图标：旧站 xn_digest 的三级配色（一级淡蓝 #5BC0DE / 二级金 #ECA541 / 三级红 #D53D38），
+   字形统一用 FontAwesome 的 \f219（钻石），靠颜色区分等级。 */
+i.icon-digest-1,
+i.icon-digest-2,
+i.icon-digest-3 {
+  font-style: normal;
+}
+
+i.icon-digest-1:before,
+i.icon-digest-2:before,
+i.icon-digest-3:before {
+  content: "\f219";
+  font-family: FontAwesome;
+}
+
+i.icon-digest-1 {
+  text-shadow: 0 0 3px #afe4ff;
+}
+i.icon-digest-1:before {
+  color: #5bc0de;
+}
+
+i.icon-digest-2 {
+  text-shadow: 0 0 3px #fff177;
+}
+i.icon-digest-2:before {
+  color: #eca541;
+}
+
+i.icon-digest-3 {
+  text-shadow: 0 0 3px #ff8d8d;
+}
+i.icon-digest-3:before {
+  color: #d53d38;
+}
+
+/* 标题高亮的兜底样式：颜色由服务端内联 style 给出，这里只保证链接不覆盖它 */
+.subject a.hl,
+.card-thread h4 a.hl,
+.card-thread h4 span.hl {
+  font-weight: 600;
+}
+
+/* ------------------------- 前台版主工具栏（v1.0.23） ------------------------- */
+/* 对应旧站 thread_list_mod.inc.htm：勾选框 + 精华 / 置顶下拉 + 删除，只在管理员可见 */
+.thread-mod-bar {
+  gap: 0.25rem;
+  padding: 0.5rem 0.5rem 0.25rem;
+  margin-bottom: 0.5rem;
+  border: 1px dashed #dee2e6;
+  border-radius: 0.25rem;
+  background: #fcfcfd;
+}
+.thread-mod-bar .custom-control {
+  padding-left: 1.5rem;
+}
+.thread-mod-bar select.custom-select {
+  min-width: 7rem;
+}
+
+/* v1.0.24：列表标题旁的单条「管理」按钮，字号跟标题正文一致，不与标题抢行高 */
+.threadlist .thread-mod-manage {
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+.threadlist .thread-mod-manage:hover {
+  text-decoration: underline;
+}
+
+/* v1.0.24：「管理」弹窗（精华 / 置顶 / 颜色 / 加粗）——超高时弹窗体内部滚动 */
+#thread-mod-modal .modal-content {
+  max-height: calc(100vh - 4rem);
+  overflow: hidden;
+}
+#thread-mod-modal .modal-body {
+  overflow-y: auto;
+}
+#thread-mod-modal .modal-dialog {
+  margin: 2rem auto;
+}
+@media (max-width: 576px) {
+  #thread-mod-modal .modal-dialog {
+    margin: 1rem 0.5rem;
+  }
+  #thread-mod-modal .modal-content {
+    max-height: calc(100vh - 2rem);
+  }
+}
+
+/* 列表项里的勾选框：与段落顶端对齐，行内不撑高 */
+.threadlist > .thread .thread-mod-check {
+  flex: 0 0 auto;
+  margin-left: 0;
+  margin-right: 0.5rem;
+}

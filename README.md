@@ -1,0 +1,134 @@
+# xiuno2
+
+用现代技术栈重新实现的轻量论坛（Light Forum）：带后台管理、标签、搜索、附件、短代码、主题运营等能力，单进程 / 单容器 / 单文件 SQLite，部署极轻。
+
+> **本项目不是 Xiuno BBS 官方版本，与原作者无隶属关系。** 关于原作者、上游、致谢与我们的改动，见下面第一、二、三节。
+
+- 版本：从 `1.0.0` 起（当前 `1.0.31`）
+- 技术栈：Node.js 24 LTS · Hono 4.x · TypeScript strict · better-sqlite3（WAL）
+- 部署：单容器单进程，默认容器端口 `3000`（对外端口自行映射）
+- 运行期数据：`/data/xiuno2`（`xiuno2.db`、`upload/`、`media/`、`log/`）
+
+## 快速开始
+
+```sh
+npm ci
+npm run build
+DATA_DIR=./data PORT=3000 node dist/src/server.js
+# 也可用 docker compose up -d 启动（镜像 tag 见 docker-compose.yml）
+```
+
+### 首次启动：请自己设置强口令
+
+本项目**不提供任何默认账号或默认密码**。空库首次启动后：
+
+1. 浏览器打开 `http://<你的主机>:3000/admin/setup`
+   （直接访问 `/admin/login` 也会自动跳到这里）
+2. 设置管理员用户名、邮箱与密码 —— **密码至少 8 个字符**
+3. 提交后自动登录并跳到后台；该初始化入口随即永久关闭（再访问返回 409）
+
+> 没有默认口令是有意的：默认口令一旦写进仓库，仓库公开后等于向全网公布。
+> 也**不支持**用环境变量种入管理员，避免配置泄漏导致弱口令。
+> 若初始化页被抢先访问（刚部署、尚未初始化的窗口期），请清空数据目录重新部署。
+
+已有管理员的库（升级场景）完全不受影响：启动时不会触碰用户表，也不会新建账号。
+
+## 文档
+
+- `README.md` — 本文件：项目定位、上游来源与致谢、与原版的差异
+- `THIRD_PARTY_NOTICES.md` — 第三方来源与被参考原插件的逐一说明
+- `LICENSE` — MIT
+
+## 目录
+
+```
+src/        应用源码
+scripts/    构建与门禁脚本（资源版本戳等）
+public/     静态资源（CSS / JS / 字体）
+test/       Vitest 门禁测试
+data/       运行期数据（gitignore，仅提交 .gitkeep）
+```
+
+## 本地门禁
+
+```sh
+npm run lint    # tsc --noEmit
+npm test        # vitest
+npm run build
+```
+
+---
+
+## 一、关于原作者的说明（重要）
+
+本项目是 **Xiuno BBS 4.0** 所提供能力的一次**重写（rewrite）**，并非 Xiuno BBS 的官方发行版、分支或商业版本，也不代表原作者的观点或背书。
+
+- **原始项目**：Xiuno BBS（轻论坛系统，PHP + MySQL，前端 Bootstrap 4 + jQuery 3）
+- **原作者 / 版权方**：**xiuno.com**（社区通称「老黄」/ Xiuno），官网 <https://www.xiuno.com>
+- **原始代码版权声明**：Xiuno BBS 4.0 源码头部标注 `Copyright (C) xiuno.com`（4.0 文件头另有 `Copyright (C) 2015 xiuno.com`）
+- **上游参考仓库**（社区镜像，供查阅与比对）：
+  - <https://github.com/aiminet/xiunobbs4.0>（仓库标注 MIT License）
+  - <https://github.com/xiulab/xiunobbs>（官方 Git 曾托管于 git.oschina.net/xiuno/xiunobbs）
+  - 插件集合：<https://github.com/xiulab/xn_plugins>
+
+**本仓库不包含任何 Xiuno BBS 的 PHP 源代码**，也没有复制其代码；仅在「功能行为、数据结构语义、交互方式」层面做了兼容性参考（见下文）。Xiuno BBS 的名称、标识与相关权利归原作者所有。
+
+## 二、致谢
+
+原站启用过的一批社区插件，其**功能定义与数据语义**是本项目对齐的对象。感谢这些插件的作者与维护者（部分插件元数据未署名，此处按插件名致谢）：
+
+| 能力 | 参考的原插件 |
+| --- | --- |
+| 精华主题（三级） | `xn_digest` |
+| 置顶（版块 / 全局） | `mod_top` / `xn_top` |
+| 主题标题高亮与加粗 | `huux_hlight` |
+| 帖子增强（楼主标识、查看数等） | `haya_post_info`（作者：deatil） |
+| 帖子附件增强 | `haya_post_attach_lite`（作者：deatil） |
+| 标签系统 | `xn_tag` |
+| 短代码（网盘卡片 / 代码块 / 折叠等） | `abs_shortcode`、`till_shortcode_pack`、`till_shortcode_netdisk` |
+| 导航与图标墙 | `a8c5_icolist_cat`、`lh_nav_url`、`xn_nav_2` |
+| 后台扩展设置 | `huux_set` |
+| 代码高亮 | `xn_syntax_hightlighter` |
+| 全文搜索 | `xn_search` |
+| 友情链接 | `xn_friendlink` |
+| 阅读权限 | `tt_read` |
+| 人生倒计时 | `fox_countdown` |
+| 神回复 | `tianapi_godreply` |
+| 轮播 / 横幅 | `a8c5_carousel`、`ax_three_banner` |
+| 图片预览 | `zz_iqismart_img_preview` |
+| 可视化编辑器 | `xn_tinymce`、`huux_tinymce`、`xn_umeditor` |
+
+## 三、我们做了什么（与原版的差异）
+
+一句话：**不是移植、不是 fork、不是给 PHP 打补丁，而是用 TypeScript 从零重写**，只保留「用户能感知到的功能与数据口径」。
+
+### 1. 技术栈整体替换
+
+| 维度 | 原 Xiuno BBS 4.0 | 本项目 xiuno2 |
+| --- | --- | --- |
+| 语言 / 运行时 | PHP 7 | **Node.js 24 LTS + TypeScript（strict）** |
+| Web 框架 | 自带 route / 模板 | **Hono 4** + 服务端渲染 |
+| 数据库 | MySQL + XCache/Yac/Redis/Memcached | **SQLite（better-sqlite3，WAL）单文件** |
+| 部署形态 | PHP-FPM + Nginx/Apache + DB | **单容器单进程**（Docker） |
+| 扩展机制 | 插件目录 + hook/overwrite + 插件市场 | **无运行时插件机制**，能力内置为模块 |
+| 前端 | Bootstrap 4 + jQuery 3 | 服务端渲染 HTML + 原生 JS（无前端框架） |
+| 密码哈希 | `md5(明文 + salt)` | **scrypt**（`scrypt$salt$hash`），旧哈希首次登录即升级 |
+
+### 2. 功能重建（原 20+ 插件 → 内置模块）
+
+- **内容渲染**：HTML 白名单消毒 + UBB 渲染双管线；UBB 支持 `b i u strike color size font url img code quote list table hr` 等，短代码支持网盘卡片 `[netdisk]`、代码块、`[tabs]`、折叠 `[collapse]`、`[github]`、`[bilibili]` 等；未知标签转义后原样输出，不吞内容不抛异常。
+- **主题运营**：精华 0–3 级、置顶 0/1/3（版块/全局）、标题高亮颜色 + 加粗，合并为一个后台模块；计数口径与原站一致。
+- **社区功能**：版块与主题列表、发帖回复、附件与图片上传、标签、全文搜索（SQLite）、友情链接、顶部导航与首页图标墙、轮播与横幅、阅读权限、签到、倒计时、神回复（可选外部 API，Key 留空自动禁用）。
+- **后台**：概览、设置中心（按模块分组的设置槽）、版块、主题运营、轮播与横幅、链接与图标墙、友链、账号管理、附件等；所有运营图统一上传落盘。
+- **首次部署安全**：不预置任何默认账号或默认密码，空库首次启动走 `/admin/setup` 让使用者自设强口令（≥8 位）；初始化入口建号后永久关闭。
+- **后台账号体系**：管理员在后台建立账号，不做前台自助注册；修改密码强制 ≥8 位。
+
+### 3. 明确没做的事
+
+- **不复制** 原 Xiuno 的 PHP 源码、模板与插件代码。
+- **不提供**插件市场 / 运行时 hook 机制（能力已内置）。
+- **不包含**原站的数据库、上传文件、密钥或任何运行期数据（`data/` 仅提交 `.gitkeep`）。
+
+## 四、许可
+
+本项目代码以 MIT 许可发布（见 `LICENSE`）；上游与第三方组件的归属见 `THIRD_PARTY_NOTICES.md`。

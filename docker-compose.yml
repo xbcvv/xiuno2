@@ -1,0 +1,21 @@
+# xiuno2 单服务编排（默认 bridge 网络，不新建自定义网络）
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: xiuno2-app:1.0.31
+    container_name: xiuno2-app
+    network_mode: bridge
+    restart: always
+    ports:
+      - "40034:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATA_DIR: /data/xiuno2
+    volumes:
+      - ${XIUNO2_DATA_DIR:-./data}:/data/xiuno2
+    mem_limit: 256m
+    labels:
+      com.docker.compose.project: xiuno2

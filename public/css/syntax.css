@@ -1,0 +1,128 @@
+/*
+ * 代码块样式（替代旧站 xn_syntax_hightlighter 的 SyntaxHighlighter 3.x 主题）。
+ *
+ * 配色直接沿用旧站 syntax.css 的暗色方案（深蓝黑底 #1b2426）：
+ *   注释 #878a85 / 字符串 #5ce638 / 关键字 #5ba1cf / 数字 #ffaa3e
+ *   函数 #ffaa3e / 常量 #e0e8ff / 类型 #ffaa3e 之外的变量 #ffaa3e
+ * 结构由服务端 codeblock.ts 生成：
+ *   .codeblock > .codeblock-bar + pre.code-raw > code.language-xxx
+ * 浏览器端 codeblock.js 负责逐行 token 着色（.tok-*）。
+ */
+
+.codeblock {
+  position: relative;
+  margin: 1em 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #1b2426;
+  color: #b9bdb6;
+  border: 1px solid #2b3a3f;
+}
+
+.codeblock-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px;
+  background: #2a363a;
+  border-bottom: 1px solid #3b4a50;
+  font-size: 12px;
+  line-height: 20px;
+  user-select: none;
+}
+
+.codeblock-lang {
+  color: #8fa7ae;
+  font-family: Consolas, "Bitstream Vera Sans Mono", "Courier New", Courier, monospace;
+  letter-spacing: 0.02em;
+}
+
+.codeblock-copy {
+  border: 1px solid #4a5c63;
+  background: transparent;
+  color: #c8d3d6;
+  border-radius: 4px;
+  padding: 0 8px;
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.codeblock-copy:hover {
+  background: #3b4a50;
+  color: #fff;
+}
+
+.codeblock-copy.is-copied {
+  background: #1f6f43;
+  border-color: #1f6f43;
+  color: #fff;
+}
+
+.codeblock-copy.is-failed {
+  background: #8a2f2f;
+  border-color: #8a2f2f;
+  color: #fff;
+}
+
+.codeblock pre {
+  margin: 0 !important;
+  padding: 12px 14px;
+  background: #1b2426;
+  color: #b9bdb6;
+  font-family: Consolas, "Bitstream Vera Sans Mono", "Courier New", Courier, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: 4;
+  border: 0;
+  border-radius: 0;
+}
+
+.codeblock code {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  white-space: inherit;
+}
+
+/* token 配色（与旧站 SyntaxHighlighter 主题一致） */
+.codeblock .tok-keyword { color: #5ba1cf; font-weight: bold; }
+.codeblock .tok-string { color: #5ce638; }
+.codeblock .tok-comments { color: #878a85; font-style: italic; }
+.codeblock .tok-number { color: #ffaa3e; }
+.codeblock .tok-function { color: #ffaa3e; }
+.codeblock .tok-constant { color: #e0e8ff; }
+.codeblock .tok-type { color: #ffaa3e; }
+.codeblock .tok-variable { color: #e0e8ff; }
+.codeblock .tok-plain { color: #b9bdb6; }
+
+/* 行内代码（不在 codeblock 内的 <code>）保持站点原来的浅色风格 */
+.message code:not(.codeblock code) {
+  background: #f1f3f5;
+  color: #c7254e;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-size: 90%;
+}
+
+/* 代码块在卡片内滚动时不要让长行撑破布局 */
+.codeblock pre::-webkit-scrollbar {
+  height: 8px;
+}
+.codeblock pre::-webkit-scrollbar-thumb {
+  background: #3b4a50;
+  border-radius: 4px;
+}
+
+/* 旧站 [code] 无语言时只有纯文本：仍显示行号栏？保持简单，不显示行号（行号在旧站是
+   SyntaxHighlighter 的可选功能，旧帖里实际没有 gutter，见 audit 说明） */
+
+@media (max-width: 576px) {
+  .codeblock pre { font-size: 12px; padding: 10px; }
+  .codeblock-bar { font-size: 11px; }
+}
