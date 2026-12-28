@@ -18,7 +18,7 @@
 本仓库由 GitHub Actions 自动构建多架构镜像并发布到 GitHub Container Registry，**公开可拉、无需登录**：
 
 ```sh
-docker pull ghcr.io/xbcvv/xiuno2:1.0.31
+docker pull ghcr.io/xbcvv/xiuno2:latest
 
 mkdir -p ./data && sudo chown -R 10001:10001 ./data
 docker run -d \
@@ -30,7 +30,7 @@ docker run -d \
   -e PORT=3000 \
   -e DATA_DIR=/data/xiuno2 \
   -v "$PWD/data:/data/xiuno2" \
-  ghcr.io/xbcvv/xiuno2:1.0.31
+  ghcr.io/xbcvv/xiuno2:latest
 
 curl -fsS http://127.0.0.1:40034/healthz
 ```
@@ -40,7 +40,7 @@ curl -fsS http://127.0.0.1:40034/healthz
 ```yaml
 services:
   app:
-    image: ghcr.io/xbcvv/xiuno2:1.0.31
+    image: ghcr.io/xbcvv/xiuno2:latest
     restart: unless-stopped
     mem_limit: 256m
     ports:
@@ -54,7 +54,8 @@ services:
 ```
 
 - 镜像名：`ghcr.io/xbcvv/xiuno2`，架构：`linux/amd64` + `linux/arm64`（Apple Silicon / ARM 服务器可直接跑）。
-- 标签规则：具体版本号（如 `1.0.31`，也自动给 `v1.0.31`）、`latest`（当前 `main`）、`main`、`sha-<短哈希>`。生产环境请锁定具体版本号，不要用 `latest`。
+- 标签规则：`latest` **每次发布自动指向最新构建**（push `main` 或打 `v*` tag 都会重建并移动 `latest`）；另有具体版本号（如 `1.0.31` / `v1.0.31`）、`main`、`sha-<短哈希>` 便于回滚或锁定版本。
+- 升级到最新：`docker pull ghcr.io/xbcvv/xiuno2:latest` 后重建容器即可（`docker compose pull && docker compose up -d`）；需要可复现时把 `latest` 换回具体版本号。
 - 包为公共可见性（public）；若你 `docker pull` 遇到 403/401，多为本机曾登录过别的 GHCR 账号，执行 `docker logout ghcr.io` 后重试。
 - 镜像内含 `HEALTHCHECK`（`/healthz`），数据目录挂载属主须为 `10001`。
 - 镜像由 [.github/workflows/docker.yml](.github/workflows/docker.yml) 构建：push 到 `main` 或打 `v*` tag 自动发布；也可在仓库 **Actions → Build and publish Docker image → Run workflow** 手动触发；PR 走同一工作流但只构建 + 冒烟（不推送）。想在自己仓库里发布，fork 后工作流会自动推到 `ghcr.io/<你的用户名>/xiuno2`。

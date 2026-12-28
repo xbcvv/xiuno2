@@ -61,7 +61,7 @@ jobs:
         if: always()
         run: docker rm -f x2ci || true
 
-  # 只有 push 到 main 或打 tag 才推镜像到 GHCR。
+  # 只有 push 到 main 或打 tag 才推镜像到 GHCR；每次发布都会把 latest 指到本次构建。
   # 权限用内置 GITHUB_TOKEN，不需要任何 secret。
   publish:
     if: github.event_name != 'pull_request'
@@ -102,7 +102,7 @@ jobs:
             type=semver,pattern={{version}}
             type=sha,format=short
             type=raw,value=${{ steps.ver.outputs.version }},enable=${{ github.ref == 'refs/heads/main' }}
-            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
+            type=raw,value=latest
 
       - name: Build and push
         uses: docker/build-push-action@v6
