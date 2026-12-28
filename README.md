@@ -6,19 +6,135 @@
 
 - 版本：从 `1.0.0` 起（当前 `1.0.31`）
 - 技术栈：Node.js 24 LTS · Hono 4.x · TypeScript strict · better-sqlite3（WAL）
-- 部署：单容器单进程，默认容器端口 `3000`（对外端口自行映射）
+- 部署：单容器单进程；支持 Docker Compose、Docker 直接运行、直接跑 Node.js 三种方式（见「部署方式」）
 - 运行期数据：`/data/xiuno2`（`xiuno2.db`、`upload/`、`media/`、`log/`）
 
-## 快速开始
+## 部署方式
+
+三种部署方式任选其一；`DATA_DIR` 必须持久化（数据库、上传、媒体、日志都在里面）。
+
+### 环境变量
+
+| 变量 | 默认值 | 说明 |
+| --- | --- | --- |
+| `PORT` | `40034`（镜像内为 `3000`） | HTTP 监听端口 |
+| `DATA_DIR` | `/data/xiuno2` | 运行期数据目录：`xiuno2.db`、`media/`、`upload/`、`log/` |
+| `MEDIA_DIR` | `<DATA_DIR>/media` | 站点运营图目录（图标墙 / 轮播 / 横幅 / 版块图），一般无需单独设置 |
+| `DB_PATH` | `<DATA_DIR>/xiuno2.db` | SQLite 数据库文件路径 |
+| `NODE_ENV` | `development` | 生产环境请设为 `production` |
+
+### 方式一：Docker Compose（推荐）
+
+```sh
+docker compose up -d --build
+# 旧版 Docker（无 compose 插件）用连字符版：docker-compose up -d --build
+```
+
+仓库自带 `docker-compose.yml`：默认把 `${XIUNO2_DATA_DIR:-./data}` 挂到容器 `/data/xiuno2`，端口 `40034:3000`，内存上限 `256m`，`restart: always`，网络为 `bridge`。
+
+```sh
+# 自定义数据目录与对外端口
+XIUNO2_DATA_DIR=/srv/xiuno2-data docker compose up -d --build
+docker compose ps
+docker compose logs -f app
+curl -fsS http://127.0.0.1:40034/healthz
+```
+
+> 容器内进程以 **uid 10001** 运行。宿主机挂载目录若由 root 创建，请先 `chown -R 10001:10001 /srv/xiuno2-data`，否则会出现数据库只读或上传失败。
+
+### 方式二：Docker 直接运行（不写 compose）
+
+```sh
+docker build -t xiuno2-app:1.0.31 .
+
+mkdir -p ./data
+sudo chown -R 10001:10001 ./data          # 容器内 uid 10001
+
+docker run -d \
+  --name xiuno2-app \
+  --restart always \
+  --memory 256m \
+  -p 40034:3000 \
+  -e NODE_ENV=production \
+  -e PORT=3000 \
+  -e DATA_DIR=/data/xiuno2 \
+  -v "$PWD/data:/data/xiuno2" \
+  xiuno2-app:1.0.31
+
+curl -fsS http://127.0.0.1:40034/healthz
+```
+
+- 镜像只暴露一个数据目录 `/data/xiuno2`，且自带 `HEALTHCHECK`（请求 `/healthz`）；`docker ps` 的 STATUS 会显示 `healthy`。
+- 升级：重新 `docker build` 新 tag → 备份数据库 → `docker rm -f xiuno2-app` → 用同样参数启动新镜像（数据目录不变）。
+- 只需要映射 `DATA_DIR` 一个卷，不需要也不要映射源码目录。
+
+### 方式三：直接运行 Node.js（不用 Docker）
+
+要求 Node.js ≥ 24。
 
 ```sh
 npm ci
 npm run build
-DATA_DIR=./data PORT=3000 node dist/src/server.js
-# 也可用 docker compose up -d 启动（镜像 tag 见 docker-compose.yml）
+DATA_DIR=./data PORT=40034 NODE_ENV=production node dist/src/server.js
 ```
 
-### 首次启动：请自己设置强口令
+- 生产环境可精简依赖：`npm ci && npm run build && npm prune --omit=dev`。
+- 运行目录需保留项目里的 `public/`（静态资源按 `dist/` 相对位置定位）。
+- 默认端口 `40034`，用 `PORT` 覆盖；默认 `DATA_DIR` 为 `/data/xiuno2`，本地运行请显式指定相对目录。
+- 常驻可用 systemd（示例）：
+
+```ini
+[Unit]
+Description=xiuno2 forum
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/xiuno2
+Environment=NODE_ENV=production
+Environment=PORT=40034
+Environment=DATA_DIR=/var/lib/xiuno2
+ExecStart=/usr/bin/node dist/src/server.js
+Restart=always
+User=xiuno2
+
+[Install]
+WantedBy=multi-user.target
+```
+
+### 反向代理（HTTPS）
+
+放到 Nginx / Caddy 后面即可。Nginx 示例：
+
+```nginx
+server {
+    listen 80;
+    server_name forum.example.com;
+    client_max_body_size 32m;   # 至少大于允许的附件大小
+
+    location / {
+        proxy_pass http://127.0.0.1:40034;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+`X-Forwarded-Proto: https` 必须正确传递，否则后台会话 Cookie 不会带 `Secure` 标志。
+
+### 备份与升级
+
+```sh
+# 备份数据库（SQLite 在线备份；WAL 模式下不要直接 cp 数据库文件）
+sqlite3 /data/xiuno2/xiuno2.db ".backup '/backup/xiuno2-$(date +%F-%H%M%S).db'"
+
+# 媒体与附件都在 DATA_DIR 内，整目录备份即可
+tar czf /backup/xiuno2-data-$(date +%F).tgz -C /data/xiuno2 media upload
+```
+
+升级步骤：拉新代码 → 重新构建镜像（或重新 `npm run build`）→ 备份数据库 → 重建容器 / 重启进程（`DATA_DIR` 保持不动）。启动时会自动执行幂等的数据库迁移。
+
+## 首次启动：请自己设置强口令
 
 本项目**不提供任何默认账号或默认密码**。空库首次启动后：
 
