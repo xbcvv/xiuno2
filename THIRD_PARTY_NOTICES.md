@@ -7,7 +7,8 @@
 
 - 名称：Xiuno BBS（含 4.0 版本）
 - 作者 / 版权方：**xiuno.com**（社区通称「老黄」/ Xiuno）
-- 官网：<https://www.xiuno.com>
+- 原官网：`https://www.xiuno.com`（**已无法访问**）
+- **项目状态（2026-12 核实）**：原作者已停止维护并放弃该项目；`xiuno.com`、`xiuno.vip`、`plugin.xiuno.com`、`bbs.xiuno.com` 均实测连接失败（HTTP 000），插件市场与在线更新不可用。上游镜像仓库最后推送时间为 2020-07（aiminet）与 2022-04（xiulab）。
 - 原始源码版权声明：`Copyright (C) xiuno.com`（4.0 版本文件头亦见 `Copyright (C) 2015 xiuno.com`）
 - 上游仓库（社区镜像，供查阅）：
   - <https://github.com/aiminet/xiunobbs4.0> — 仓库标注 MIT License（`Copyright (c) 2020 aiminet`，为镜像方的打包声明）
@@ -44,6 +45,13 @@
 | `xn_tinymce`、`huux_tinymce`、`xn_umeditor` | 可视化编辑器 | 内置编辑器（原生 JS） |
 
 > 说明：部分插件的 `conf.json` 未填写作者字段，故此处按插件名致谢；如你知道确切作者并希望更正，欢迎提 issue / PR。
+
+### 插件使用声明
+
+1. **未使用原插件代码**：表中的能力由本项目用 TypeScript 重新实现，仓库中不含任何原插件的 PHP 文件或代码片段；列名仅用于说明「参考了哪个插件的公开功能定义」。
+2. **不做兼容承诺**：xiuno2 不加载旧版 PHP 插件，也不保证与旧插件的数据结构完全一致。
+3. **版权归属**：各原插件（若有）的著作权归其各自作者所有；本项目不对其主张任何权利。
+4. **维护状态**：原作者已停止维护、插件站点已下线，原插件不会再有更新或安全修复；本项目与这些插件的作者无隶属或合作关系。
 
 ## 3. 运行时依赖
 

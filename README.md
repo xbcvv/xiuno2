@@ -227,12 +227,22 @@ npm run build
 本项目是 **Xiuno BBS 4.0** 所提供能力的一次**重写（rewrite）**，并非 Xiuno BBS 的官方发行版、分支或商业版本，也不代表原作者的观点或背书。
 
 - **原始项目**：Xiuno BBS（轻论坛系统，PHP + MySQL，前端 Bootstrap 4 + jQuery 3）
-- **原作者 / 版权方**：**xiuno.com**（社区通称「老黄」/ Xiuno），官网 <https://www.xiuno.com>
+- **原作者 / 版权方**：**xiuno.com**（社区通称「老黄」/ Xiuno），原官网为 `https://www.xiuno.com`
 - **原始代码版权声明**：Xiuno BBS 4.0 源码头部标注 `Copyright (C) xiuno.com`（4.0 文件头另有 `Copyright (C) 2015 xiuno.com`）
 - **上游参考仓库**（社区镜像，供查阅与比对）：
-  - <https://github.com/aiminet/xiunobbs4.0>（仓库标注 MIT License）
-  - <https://github.com/xiulab/xiunobbs>（官方 Git 曾托管于 git.oschina.net/xiuno/xiunobbs）
-  - 插件集合：<https://github.com/xiulab/xn_plugins>
+  - <https://github.com/aiminet/xiunobbs4.0>（仓库标注 MIT License；最后推送 2020-07）
+  - <https://github.com/xiulab/xiunobbs>（官方 Git 曾托管于 git.oschina.net/xiuno/xiunobbs；最后推送 2022-04）
+  - 插件集合：<https://github.com/xiulab/xn_plugins>（最后推送 2022-04）
+
+### 项目状态：原作者已停止维护
+
+**截至 2026-12，原作者已放弃 Xiuno BBS 项目，原官网 `xiuno.com`、老版插件站 `xiuno.vip`、`plugin.xiuno.com` 与官方社区 `bbs.xiuno.com` 均已无法访问**（实测连接超时 / 无响应）；上游社区镜像仓库自 2020–2022 年后不再有提交。
+
+由此带来的影响，请读者知悉：
+
+- Xiuno BBS 4.0（PHP 版）**不再有任何官方更新或安全补丁**，其插件市场（在线安装 / 升级）**已不可用**，插件也无法再获得维护者支持。
+- 本项目 xiuno2 是**独立重写**的全新实现，**不依赖**上述任何站点、仓库或原插件代码；官网失效不影响本项目的构建与运行（本项目不含任何指向 xiuno 站点的运行时请求）。
+- 本项目不承诺兼容旧版插件（PHP 插件无法在 xiuno2 上运行）；旧插件代码若仍在使用，其风险由使用者自行承担。
 
 **本仓库不包含任何 Xiuno BBS 的 PHP 源代码**，也没有复制其代码；仅在「功能行为、数据结构语义、交互方式」层面做了兼容性参考（见下文）。Xiuno BBS 的名称、标识与相关权利归原作者所有。
 
@@ -260,6 +270,8 @@ npm run build
 | 轮播 / 横幅 | `a8c5_carousel`、`ax_three_banner` |
 | 图片预览 | `zz_iqismart_img_preview` |
 | 可视化编辑器 | `xn_tinymce`、`huux_tinymce`、`xn_umeditor` |
+
+> **关于这些插件**：本项目的对应功能是**用 TypeScript 重新实现**的，**没有使用或复制任何原插件的 PHP 代码**；仅参考其公开的功能定义与数据语义。**不提供插件兼容，也不做兼容承诺**；原插件的著作权归各自作者所有。由于原作者已停止维护、插件站已下线，这些插件本身也不再有更新与安全支持。
 
 ## 三、我们做了什么（与原版的差异）
 

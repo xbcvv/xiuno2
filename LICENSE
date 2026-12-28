@@ -25,7 +25,8 @@ SOFTWARE.
 Note on upstream attribution
 
 This repository is an independent rewrite inspired by the feature set of
-Xiuno BBS 4.0 (https://www.xiuno.com), whose source code carries the notice
-"Copyright (C) xiuno.com". No PHP source code from Xiuno BBS or from its
+Xiuno BBS 4.0 (original site www.xiuno.com, no longer reachable), whose source
+code carries the notice "Copyright (C) xiuno.com". The original project is no
+longer maintained by its author. No PHP source code from Xiuno BBS or from its
 plugins is included in this repository. See README.md and THIRD_PARTY_NOTICES.md
 for the full attribution statement.
