@@ -6,12 +6,58 @@
 
 - 版本：从 `1.0.0` 起（当前 `1.0.31`）
 - 技术栈：Node.js 24 LTS · Hono 4.x · TypeScript strict · better-sqlite3（WAL）
-- 部署：单容器单进程；支持 Docker Compose、Docker 直接运行、直接跑 Node.js 三种方式（见「部署方式」）
+- 部署：单容器单进程；提供 GitHub 预构建镜像（GHCR），也支持 Docker Compose、Docker 直接运行、直接跑 Node.js（见「部署方式」）
 - 运行期数据：`/data/xiuno2`（`xiuno2.db`、`upload/`、`media/`、`log/`）
 
 ## 部署方式
 
-三种部署方式任选其一；`DATA_DIR` 必须持久化（数据库、上传、媒体、日志都在里面）。
+四种部署方式任选其一；`DATA_DIR` 必须持久化（数据库、上传、媒体、日志都在里面）。
+
+### 方式一：直接拉取 GitHub 预构建镜像（GHCR，最省事）
+
+本仓库由 GitHub Actions 自动构建多架构镜像并发布到 GitHub Container Registry，**公开可拉、无需登录**：
+
+```sh
+docker pull ghcr.io/xbcvv/xiuno2:1.0.31
+
+mkdir -p ./data && sudo chown -R 10001:10001 ./data
+docker run -d \
+  --name xiuno2-app \
+  --restart always \
+  --memory 256m \
+  -p 40034:3000 \
+  -e NODE_ENV=production \
+  -e PORT=3000 \
+  -e DATA_DIR=/data/xiuno2 \
+  -v "$PWD/data:/data/xiuno2" \
+  ghcr.io/xbcvv/xiuno2:1.0.31
+
+curl -fsS http://127.0.0.1:40034/healthz
+```
+
+或用 compose 直接引用镜像（不写 `build:`，不拉源码）：
+
+```yaml
+services:
+  app:
+    image: ghcr.io/xbcvv/xiuno2:1.0.31
+    restart: unless-stopped
+    mem_limit: 256m
+    ports:
+      - "40034:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATA_DIR: /data/xiuno2
+    volumes:
+      - ./data:/data/xiuno2
+```
+
+- 镜像名：`ghcr.io/xbcvv/xiuno2`，架构：`linux/amd64` + `linux/arm64`（Apple Silicon / ARM 服务器可直接跑）。
+- 标签规则：具体版本号（如 `1.0.31`，也自动给 `v1.0.31`）、`latest`（当前 `main`）、`main`、`sha-<短哈希>`。生产环境请锁定具体版本号，不要用 `latest`。
+- 包为公共可见性（public）；若你 `docker pull` 遇到 403/401，多为本机曾登录过别的 GHCR 账号，执行 `docker logout ghcr.io` 后重试。
+- 镜像内含 `HEALTHCHECK`（`/healthz`），数据目录挂载属主须为 `10001`。
+- 镜像由 [.github/workflows/docker.yml](.github/workflows/docker.yml) 构建：push 到 `main` 或打 `v*` tag 自动发布；也可在仓库 **Actions → Build and publish Docker image → Run workflow** 手动触发；PR 走同一工作流但只构建 + 冒烟（不推送）。想在自己仓库里发布，fork 后工作流会自动推到 `ghcr.io/<你的用户名>/xiuno2`。
 
 ### 环境变量
 
@@ -23,7 +69,7 @@
 | `DB_PATH` | `<DATA_DIR>/xiuno2.db` | SQLite 数据库文件路径 |
 | `NODE_ENV` | `development` | 生产环境请设为 `production` |
 
-### 方式一：Docker Compose（推荐）
+### 方式二：Docker Compose（从源码本地构建）
 
 ```sh
 docker compose up -d --build
@@ -42,7 +88,7 @@ curl -fsS http://127.0.0.1:40034/healthz
 
 > 容器内进程以 **uid 10001** 运行。宿主机挂载目录若由 root 创建，请先 `chown -R 10001:10001 /srv/xiuno2-data`，否则会出现数据库只读或上传失败。
 
-### 方式二：Docker 直接运行（不写 compose）
+### 方式三：Docker 直接运行（本地构建，不写 compose）
 
 ```sh
 docker build -t xiuno2-app:1.0.31 .
@@ -68,7 +114,7 @@ curl -fsS http://127.0.0.1:40034/healthz
 - 升级：重新 `docker build` 新 tag → 备份数据库 → `docker rm -f xiuno2-app` → 用同样参数启动新镜像（数据目录不变）。
 - 只需要映射 `DATA_DIR` 一个卷，不需要也不要映射源码目录。
 
-### 方式三：直接运行 Node.js（不用 Docker）
+### 方式四：直接运行 Node.js（不用 Docker）
 
 要求 Node.js ≥ 24。
 
